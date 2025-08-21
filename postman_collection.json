@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "File Parser CRUD API",
+    "description": "Collection for testing the File Parser API with Progress Tracking",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Upload File",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/files",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["files"]
+        }
+      }
+    },
+    {
+      "name": "Get Upload Progress",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/files/{{file_id}}/progress",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["files", "{{file_id}}", "progress"],
+          "variable": [
+            {
+              "key": "file_id",
+              "value": "your-file-uuid-here"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get File Content",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/files/{{file_id}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["files", "{{file_id}}"],
+          "variable": [
+            {
+              "key": "file_id",
+              "value": "your-file-uuid-here"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "List All Files",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/files",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["files"]
+        }
+      }
+    },
+    {
+      "name": "Delete File",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/files/{{file_id}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["files", "{{file_id}}"],
+          "variable": [
+            {
+              "key": "file_id",
+              "value": "your-file-uuid-here"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
